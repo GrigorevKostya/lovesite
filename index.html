@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf5f0">
+  <title>Любимой Ульяне</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <audio id="soundtrack" src="./assets/music.mp3?v=2" preload="metadata" autoplay loop></audio>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-content">
+        <h1 id="title">эта <em>мыыыыыы</em></h1>
+
+        <button class="scene" type="button" id="scene"
+                aria-label="Коснуться персонажей" aria-describedby="scene-hint">
+          <span class="aura" aria-hidden="true"><span class="heart"></span></span>
+          <img class="sprite" src="./assets/pose-rest.png" width="176" height="168" alt="" draggable="false">
+          <img class="sprite" src="./assets/pose-left.png" width="176" height="168" alt="" draggable="false" hidden>
+          <img class="sprite" src="./assets/pose-right.png" width="176" height="168" alt="" draggable="false" hidden>
+          <img class="sprite" src="./assets/pose-together.png" width="176" height="168" alt="" draggable="false" hidden>
+        </button>
+
+        <div class="scene-instructions" id="scene-hint">
+          <span class="steps" aria-hidden="true"><i></i><i></i><i></i></span>
+          <p id="tap-hint">нажми на нас!</p>
+          <a class="scroll-link" id="scroll-link" href="#gifs" hidden>
+            листай дальше <span aria-hidden="true"></span>
+          </a>
+        </div>
+        <p class="visually-hidden" id="scene-status" role="status"></p>
+      </div>
+    </section>
+
+    <section class="gifs" id="gifs" aria-labelledby="gifs-title" tabindex="-1" hidden>
+      <h2 id="gifs-title">крутые гифки</h2>
+      <ul class="gif-grid" id="gif-grid" hidden></ul>
+      <p class="gallery-empty" id="gallery-status" role="status">Загружаем гифки…</p>
+    </section>
+  </main>
+</body>
+</html>

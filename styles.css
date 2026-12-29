@@ -1,0 +1,220 @@
+:root {
+  color-scheme: light;
+  --paper: #fbf5f0;
+  --ink: #3d2540;
+  --plum: #804287;
+  --line: #dfc9dd;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, sans-serif;
+
+  font: 100%/1.5 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  scroll-behavior: smooth;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--plum);
+  outline-offset: 4px;
+}
+
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  justify-items: center;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  overflow-x: clip;
+}
+
+.hero-content {
+  align-self: center;
+  width: min(100%, 41rem);
+  text-align: center;
+  padding-block: 1.2rem 0.5rem;
+}
+
+h1 {
+  margin: 0 0 clamp(1rem, 3.4vw, 1.9rem);
+  font: 400 clamp(2.9rem, 9.5vw, 5.65rem)/1.01 var(--serif);
+  letter-spacing: -0.07em;
+}
+
+h1 em {
+  color: var(--plum);
+  padding-inline-end: 0.065em;
+}
+
+.scene {
+  --heart-scale: 0.64;
+  --heart-opacity: 0.49;
+
+  position: relative;
+  display: block;
+  isolation: isolate;
+  width: min(100%, 22rem);
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.aura {
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  width: 36%;
+  aspect-ratio: 1;
+  transform-origin: 50% -23%;
+  transform: translateX(-50%) scale(var(--heart-scale));
+  filter: blur(clamp(7px, 1.15vw, 14px));
+  opacity: var(--heart-opacity);
+  transition: transform 650ms cubic-bezier(0.2, 0.75, 0.35, 1), opacity 480ms ease;
+  pointer-events: none;
+}
+
+.heart,
+.heart::before,
+.heart::after {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #be72d2;
+}
+
+.heart { inset: 0; transform: rotate(-45deg); }
+.heart::before, .heart::after { content: ""; border-radius: 50%; }
+.heart::before { top: -50%; left: 0; }
+.heart::after { top: 0; left: 50%; }
+
+.sprite {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.scene-instructions {
+  display: grid;
+  justify-items: center;
+  margin-top: 1.1rem;
+  color: #69456a;
+  font-size: 0.95rem;
+}
+
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+}
+
+.steps i {
+  width: 0.43rem;
+  aspect-ratio: 1;
+  border: 1px solid #9c749d;
+  border-radius: 50%;
+}
+
+.steps i.is-filled {
+  border-color: var(--plum);
+  background: var(--plum);
+}
+
+#tap-hint, .scroll-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.16rem 0 0;
+}
+
+.scroll-link {
+  color: var(--plum);
+  font-weight: 650;
+  text-underline-offset: 0.2em;
+}
+
+.scroll-link span { font-size: 1.2em; }
+
+.gifs {
+  display: grid;
+  justify-items: center;
+  gap: 1.7rem;
+  padding: clamp(3rem, 11vw, 6rem) clamp(1rem, 6vw, 3rem);
+  min-height: 54svh;
+  border-top: 1px solid var(--line);
+  background: #f6ebf7;
+  text-align: center;
+}
+
+.gifs h2 {
+  margin: 0;
+  max-width: 24ch;
+  font: 400 clamp(1.85rem, 5.5vw, 3.55rem)/1.08 var(--serif);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.gif-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: min(100%, 62rem);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gif-grid li {
+  width: min(100%, 17rem);
+}
+
+.gif-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+.gallery-empty {
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: min(100%, 24rem);
+  min-height: 6rem;
+  margin: 0;
+  padding: 1rem;
+  border: 1px dashed #b58bb5;
+  border-radius: 1rem;
+  color: #69456a;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  .aura { transition: none; }
+}

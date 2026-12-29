@@ -1,0 +1,14 @@
+---
+layout: null
+---
+[
+{%- assign comma = "" -%}
+{%- for file in site.static_files -%}
+  {%- assign folder = file.path | remove_first: file.name -%}
+  {%- assign extension = file.extname | downcase -%}
+  {%- if folder == "/assets/gifs/" and extension == ".gif" -%}
+    {{- comma -}}{{- file.name | jsonify -}}
+    {%- assign comma = "," -%}
+  {%- endif -%}
+{%- endfor -%}
+]
